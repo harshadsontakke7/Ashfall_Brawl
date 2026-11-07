@@ -3884,7 +3884,7 @@ function startMove(f,name){
   if(name===f.id+'_sb')f.s2cd=180;
   if(name===f.id+'_sa')f.s1cd=120;
   setSt(f,'attack');
-  if(f.mv.sup){f.meter=0;G.cine={t:0,len:f.ch.blade?78:60,f,name:f.mv.nm||f.ch.sp.su,mv:name};f.inv=Math.max(f.inv,f.ch.blade?100:64);sfx('super');}
+  if(f.mv.sup){f.meter=0;G.cine={t:0,len:f.ch.blade?78:60,f,name:f.mv.nm||f.ch.sp.su,mv:name};f.inv=Math.max(f.inv,f.ch.blade?100:64);sfx('super'); f.mv._supf = false;}
   if(f.mv.invf)f.inv=Math.max(f.inv,f.mv.invf);
   sfx('whoosh',f.id);
   if(/_s[abu]$/.test(name))sfx('voice',f.id);
@@ -4723,7 +4723,7 @@ function superTick(f){
     case'goku':gl('255,180,60',rand(6,10),rand(-1,1),rand(-2.5,-1));break;
   }
 }
-function superFinish(a,d,dir,thr){
+function superFinish(a,d,dir,thr){  const _k=a.mv.fxk; if(a.mv._supf) return; a.mv._supf = true;
   const k=a.mv.fxk,x=thr?(a.x-a.face*64):d.x,y=thr?GROUND:d.y,t0=thr?-30:0;
   const _tp=(k==='tanjiro')?{x:a.x+a.face*56*a.sc,y:a.y-110*a.sc}:(k==='vael'?{x:a.x+a.face*52*a.sc,y:a.y-104*a.sc}:null);
   if(k==='tanjiro'){d.burn=170;}
