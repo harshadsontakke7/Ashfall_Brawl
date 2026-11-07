@@ -3053,7 +3053,7 @@ function mk(id,x,face,pl){
   return{id,ch:c,sc:c.sc,x,y:GROUND,vx:0,vy:0,face,hp:c.hp,max:c.hp,lag:c.hp,st:'idle',t:0,mv:null,mvName:'',mt:0,
     hit:false,landed:false,s1cd:0,s2cd:0,stun:0,stunMax:1,kb:0,air:false,crouch:false,guard:false,buf:null,hitType:'mid',jug:0,
     inp:{left:false,right:false,up:false,down:false},ai:null,pl,wins:0,inv:0,walk:0,prev:null,sk:null,trail:[],
-    dash:null,dashReq:null,tap:null,thrower:null,sx:0,meter:0,fade:1,hist:[],pin:0,dj:false,upPrev:false};
+    dash:null,dashReq:null,tap:null,thrower:null,sx:0,meter:0,fade:1,hist:[],pin:0,dj:false,upPrev:false,_supf:false};
 }
 function setSt(f,s){f.st=s;f.t=0;}
 G.p1=mk('ren',300,1,'p1');G.p2=mk('gorov',660,-1,'p2');
@@ -3884,7 +3884,7 @@ function startMove(f,name){
   if(name===f.id+'_sb')f.s2cd=180;
   if(name===f.id+'_sa')f.s1cd=120;
   setSt(f,'attack');
-  if(f.mv.sup){f.meter=0;G.cine={t:0,len:f.ch.blade?78:60,f,name:f.mv.nm||f.ch.sp.su,mv:name};f.inv=Math.max(f.inv,f.ch.blade?100:64);sfx('super'); f.mv._supf = false;}
+  if(f.mv.sup){f.meter=0;G.cine={t:0,len:f.ch.blade?78:60,f,name:f.mv.nm||f.ch.sp.su,mv:name};f.inv=Math.max(f.inv,f.ch.blade?100:64);sfx('super'); f._supf = false;}
   if(f.mv.invf)f.inv=Math.max(f.inv,f.mv.invf);
   sfx('whoosh',f.id);
   if(/_s[abu]$/.test(name))sfx('voice',f.id);
@@ -4723,7 +4723,7 @@ function superTick(f){
     case'goku':gl('255,180,60',rand(6,10),rand(-1,1),rand(-2.5,-1));break;
   }
 }
-function superFinish(a,d,dir,thr){  const _k=a.mv.fxk; if(a.mv._supf) return; a.mv._supf = true;
+function superFinish(a,d,dir,thr){  const _k=a.mv.fxk; if(a._supf) return; a._supf = true;
   const k=a.mv.fxk,x=thr?(a.x-a.face*64):d.x,y=thr?GROUND:d.y,t0=thr?-30:0;
   const _tp=(k==='tanjiro')?{x:a.x+a.face*56*a.sc,y:a.y-110*a.sc}:(k==='vael'?{x:a.x+a.face*52*a.sc,y:a.y-104*a.sc}:null);
   if(k==='tanjiro'){d.burn=170;}
